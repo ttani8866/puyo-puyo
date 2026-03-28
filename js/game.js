@@ -119,10 +119,12 @@ export class Game {
         this.piece = this.nextPiece;
         this.nextPiece = createPiece();
 
-        // Check game over
+        // Check game over - only check cells that are within the grid
         const positions = getPuyoPositions(this.piece);
         for (const p of positions) {
-            if (this.grid[p.row]?.[p.col] !== null) {
+            if (p.row >= 0 && p.row < this.grid.length &&
+                p.col >= 0 && p.col < this.grid[0].length &&
+                this.grid[p.row][p.col] !== null) {
                 this.gameOver();
                 return;
             }

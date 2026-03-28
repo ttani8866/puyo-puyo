@@ -6,7 +6,7 @@ export const TOTAL_ROWS = ROWS + HIDDEN_ROWS;
 
 // Spawn position
 export const SPAWN_COL = 2;
-export const SPAWN_ROW = 0; // in hidden area
+export const SPAWN_ROW = 1; // in hidden area (row 0 reserved for satellite above)
 
 // Puyo colors
 export const PUYO_COLORS = ['red', 'green', 'blue', 'yellow', 'purple'];
