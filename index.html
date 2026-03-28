@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Puyo Puyo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Left Sidebar: Score & Stats -->
+        <aside class="sidebar sidebar-left">
+            <div class="glass-panel">
+                <div class="stat-label">Score</div>
+                <div class="stat-value" id="score-value">0</div>
+            </div>
+            <div class="glass-panel">
+                <div class="stat-label">Level</div>
+                <div class="stat-value" id="level-value">1</div>
+            </div>
+            <div class="glass-panel">
+                <div id="chain-display"></div>
+            </div>
+        </aside>
+
+        <!-- Board -->
+        <main class="board-wrapper glass-panel" style="padding: 8px;">
+            <div id="board"></div>
+            <div id="particles"></div>
+        </main>
+
+        <!-- Right Sidebar: Next Piece & Controls -->
+        <aside class="sidebar sidebar-right">
+            <div class="glass-panel next-piece-container">
+                <div class="stat-label">Next</div>
+                <div id="next-piece"></div>
+            </div>
+            <div class="glass-panel controls-help">
+                <h3>Controls</h3>
+                <div class="control-row"><span class="key">&larr;</span><span class="key">&rarr;</span> Move</div>
+                <div class="control-row"><span class="key">&darr;</span> Soft drop</div>
+                <div class="control-row"><span class="key">Space</span> Hard drop</div>
+                <div class="control-row"><span class="key">&uarr;</span><span class="key">X</span> Rotate CW</div>
+                <div class="control-row"><span class="key">Z</span> Rotate CCW</div>
+                <div class="control-row"><span class="key">Esc</span> Pause</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Touch Controls -->
+    <div class="touch-controls">
+        <button class="touch-btn" data-action="rotateCCW">&#x21ba;</button>
+        <button class="touch-btn" data-action="left">&#x25C0;</button>
+        <button class="touch-btn" data-action="down">&#x25BC;</button>
+        <button class="touch-btn" data-action="right">&#x25B6;</button>
+        <button class="touch-btn" data-action="rotateCW">&#x21bb;</button>
+        <button class="touch-btn wide" data-action="hardDrop">&#x2B07;</button>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay">
+        <div class="overlay-content">
+            <h1 id="overlay-title">Puyo Puyo</h1>
+            <p id="overlay-subtitle"></p>
+            <button id="overlay-btn">Play</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
